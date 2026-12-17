@@ -43,9 +43,9 @@
         MRad,
 
         /// <summary>
-        /// A thousand (Soviet/Russian or Finish military unit, 1/3000 of a circle)
+        /// A thousand (Soviet/Russian or Finnish military unit, 1/6000 of a circle)
         /// </summary>
-        //1/3000 of circle
+        //1/6000 of circle (pi/3000 rad)
         [Unit("ths", 2)]
         [Conversion(ConversionOperation.Divide, 3000, ConversionOperation.Multiply, 3.14159265358979)]
         Thousand,

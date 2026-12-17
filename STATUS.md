@@ -1,0 +1,145 @@
+# Project status
+
+**As of 2026-12-17**, `main` one commit after `bc3ce7c` (the 1.1.18 release).
+
+This is the maintainer's snapshot: where the code stands, what is unreleased, and what is worth
+doing next. `README.md` is the user-facing document; this one is for whoever picks the project up.
+
+## Where it stands
+
+| | |
+|---|---|
+| Published version | **1.1.18** (nuget.org) |
+| Version in `main` | **1.1.19**, not yet released |
+| Target | net8.0, no package dependencies |
+| Tests | **569**, all green |
+| Build | Release, **0 warnings** — including the trim and AOT analyzers |
+| Trimming | assembly marked trimmable, verified with a full `PublishTrimmed` run |
+| Documentation | docgen build clean, link integrity passes |
+| Unit kinds | 17 shipped enumerations, plus consumer-defined |
+
+## Unreleased in 1.1.19
+
+A documentation-only fix: `AngularUnit.Thousand` was documented as 1/3000 of a circle; it is
+1/6000 (π/3000 rad), and the conversion always was. `AngularTest` now pins `360°` = `6000 ths`.
+Details in `CLAUDE/DEFECTS.md`, the log of defects reported by consumers of the library.
+
+## Released in 1.1.18
+
+The full note is in `nuget/config.xml`. In short: span-based parsing and formatting with the
+matching interfaces (`IParsable`, `ISpanParsable`, `ISpanFormattable`, `IUtf8SpanFormattable`),
+exponent notation in parsed text, `UnitEnumValidator`, an opt-in compact JSON converter, new
+`MeasurementMath` helpers, `Sum`/`Average` over sequences, generic-math operator interfaces, and
+trimmability.
+
+**Two breaking changes** a consumer moving from 1.1.17 needs to know about:
+
+1. `DecimalMeasurement<T>.ZERO` is now typed `DecimalMeasurement<T>` rather than the double-based
+   `Measurement<T>`. Binary and source breaking for anyone who assigned it to an explicitly typed
+   variable.
+2. `DensityUnit.OuncesPerCubicFeet` is `[Obsolete]`, replaced by `OuncesPerCubicInch`. The old
+   member still converts, but it no longer parses or appears in `GetUnitNames()`, so **parsing
+   `oz/in³` now yields a different enumeration value**. Code comparing a parsed unit against
+   `OuncesPerCubicFeet` will stop matching.
+
+## Performance
+
+Measured on the committed benchmark project; the table with history is in
+`CLAUDE/BASELINE_PERF.md`.
+
+Conversion, comparison, arithmetic, parsing and `TryFormat` into a caller buffer allocate
+**nothing**, and `OperationAllocationTest` / `ParseAllocationTest` measure allocated bytes so that
+cannot silently regress. `ToString` allocates only the string it returns.
+
+Representative figures: conversion ~1.9 ns, comparison ~5.3 ns, parse ~32 ns (down from 43 ns
+while gaining exponent support), parse failure ~14 ns, `TryFormat` ~46 ns.
+
+## Repository layout
+
+```
+Gehtsoft.Measurements/            the library (34 files)
+Gehtsoft.Measurements.Test/       xUnit + AwesomeAssertions (34 files, 569 tests)
+Gehtsoft.Measurements.Benchmark/  BenchmarkDotNet, reproduces BASELINE_PERF.md
+SKILL/                            Claude Code skill teaching the library
+doc/                              docgen project; src/raw is generated, not committed
+nuget/                            packaging; config.xml drives the nuspec
+CLAUDE/                           maintainer notes, see below
+```
+
+`CLAUDE/ARCHITECTURE.md` explains the design and the code generation. `CLAUDE/IMPROVEMENT.md` is
+the running review log — findings, what was done about them, and the reasoning behind the
+decisions that went against the obvious choice. `CLAUDE/BASELINE_PERF.md` holds the performance
+history. `CLAUDE/DEFECTS.md` tracks defects reported by consumers (such as the Rust port), open
+and fixed, with the release that carries each fix.
+
+## Everyday commands
+
+```bash
+dotnet test Gehtsoft.Measurements.sln                                    # 569 tests
+dotnet build Gehtsoft.Measurements.sln -c Release                        # must stay warning-free
+dotnet run -c Release --project Gehtsoft.Measurements.Benchmark          # ~12 minutes
+```
+
+Windows-side tooling, run from WSL with `cmd.exe /c`:
+
+```
+cd doc    && prepare.bat && doc.bat      # regenerate and build the documentation
+cd nuget  && prepare.bat                 # build, generate the nuspec, pack
+sonar.bat                                # SonarQube; untracked, holds a token
+```
+
+`doc/src/raw` and `nuget/*.nuspec` are generated and gitignored — a clean checkout needs
+`prepare.bat` before the doc or the package will build.
+
+## Open work
+
+In the order worth picking it up.
+
+### 1. The skill has never been benchmarked
+
+`SKILL/` was committed with every code sample compiled and executed, so it is factually correct,
+but no eval runs have been made. Nothing shows it actually improves an assistant's output over
+having no skill at all. The skill-creator loop is the way to find out; it needs a batch of
+subagents and a human review pass.
+
+### 2. The generated skill references are not reproducible
+
+`SKILL/skills/gehtsoft-measurements/references/api.md` and `units.md` were generated from the
+assembly by reflection, which is what keeps them accurate — but the generators were throwaway
+programs and were not kept. Until one is committed under `SKILL/`, those two files have to be
+hand-edited whenever the public API or a unit changes, which is exactly the drift they exist to
+prevent.
+
+### 3. `Measurement<T>` and `DecimalMeasurement<T>` are ~85% duplicated
+
+Every change in the last round was written twice. This is the biggest structural debt and it is
+also what stands between the library and a genuine `IsAotCompatible`: a source generator would
+remove the `Expression.Compile` dependency, which today falls back to the expression interpreter
+under NativeAOT and is far slower than the compiled delegates the performance numbers assume.
+
+The cheap first step is a reflection test asserting public-API parity between the two types, so
+they cannot drift while the real fix waits.
+
+### 4. Smaller items
+
+- A trimming check in CI. The `PublishTrimmed` verification was done by hand; automating it needs
+  the runtime packs in the workflow.
+- `IAdditiveIdentity` is deliberately not implemented, because `ZERO` is not an additive identity
+  for affine units such as temperature. Only worth revisiting if affine units can be excluded.
+- `DensityUnit.OuncesPerCubicFeet` can be deleted outright in a version that accepts a hard break.
+
+## Conventions worth knowing before changing anything
+
+- **Both measurement types change together.** A fix in one almost always belongs in the other.
+- **The build must stay warning-free**, trim and AOT analyzers included. A new reflection path
+  needs either `DynamicallyAccessedMembers` (preferred, it makes trimming work) or a `Requires*`
+  annotation (only when nothing can be preserved).
+- **Verify empirically.** The compiler analyzers passed clean while a real `PublishTrimmed` found
+  eight more warnings; two README samples did not compile for years because nobody ran them. Run
+  the thing.
+- **XML doc comments feed docgen**, whose authoring rules differ from MSDN conventions — the brief
+  is the first *line* of the summary, cross-references use `[clink=…]`, and angle brackets in
+  prose break the output. Load the `docgen-skill` before writing them.
+- **Renaming a unit** keeps the old member in place marked `[Obsolete]` and appends the new one at
+  the end, so no other member's numeric value moves. Obsolete members still convert but are
+  excluded from parsing and from `GetUnitNames()`.
