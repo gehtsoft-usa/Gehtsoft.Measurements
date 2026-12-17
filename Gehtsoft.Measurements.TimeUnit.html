@@ -1,0 +1,100 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><title>TimeUnit</title><link rel="stylesheet" href="highlighter/default.css">
+<link rel="stylesheet" href="res/styles.css">
+<link rel="stylesheet" href="res/dripicons.css"></head><body><script type="text/javascript" src="settings.js"></script><script type="text/javascript" src="res/page-scripts.js"></script><script type="text/javascript">
+    loadStarted();
+</script><h1><code>enum <b>TimeUnit</b></code></h1>
+<p></p>
+<table class="tmain" width="100%">
+  <tr>
+    <td colspan="2" class="thdr"><b>Parents</b></td>
+  </tr>
+  <tr>
+    <td class="tmain" width="30" style="border-right: none;"></td>
+    <td class="tmain" style="border-left: none;">
+      <p><code>Enum</code></p>
+    </td>
+  </tr>
+</table>
+<h2>Brief</h2>
+<p>Units of time (duration)</p>
+<h2>Details</h2><p>The base unit is the nanosecond and every other unit converts to it with a whole-number factor,
+so a <a href="Gehtsoft.Measurements.DecimalMeasurement.html"><code>DecimalMeasurement</code></a> of time converts into nanoseconds exactly,
+and sums and comparisons of durations kept in nanoseconds are exact to one nanosecond over any practical duration.
+A conversion into a larger unit divides, so a value such as one nanosecond in minutes is rounded
+to the 28 decimal places a decimal has.</p>
+<p>A <a href="Gehtsoft.Measurements.Measurement.html"><code>Measurement</code></a> of time is a double: it holds whole nanoseconds exactly up to
+about 104 days, and it compares with a relative tolerance of 1e-12, so two durations longer than about
+1000 seconds that differ by one nanosecond compare as equal. Use the decimal measurement when one
+nanosecond must count.</p>
+<p>Months and years are not included because their length is not fixed.</p><p></p>
+<table class="tmain" width="100%">
+  <tr>
+    <td colspan="2" class="thdr"><b>Static Public Fields</b></td>
+  </tr>
+  <tr>
+    <td class="tmain">
+      <p><a href="Gehtsoft.Measurements.TimeUnit.Day.yp8.html">Day</a></p>
+    </td>
+    <td class="tmain" width="69%">
+      <p>Day (24 hours)</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="tmain">
+      <p><a href="Gehtsoft.Measurements.TimeUnit.Hour.cT3.html">Hour</a></p>
+    </td>
+    <td class="tmain" width="69%">
+      <p>Hour</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="tmain">
+      <p><a href="Gehtsoft.Measurements.TimeUnit.Microsecond.Kx3.html">Microsecond</a></p>
+    </td>
+    <td class="tmain" width="69%">
+      <p>Microsecond</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="tmain">
+      <p><a href="Gehtsoft.Measurements.TimeUnit.Millisecond.or9.html">Millisecond</a></p>
+    </td>
+    <td class="tmain" width="69%">
+      <p>Millisecond</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="tmain">
+      <p><a href="Gehtsoft.Measurements.TimeUnit.Minute.VPG.html">Minute</a></p>
+    </td>
+    <td class="tmain" width="69%">
+      <p>Minute</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="tmain">
+      <p><a href="Gehtsoft.Measurements.TimeUnit.Nanosecond.y78.html">Nanosecond</a></p>
+    </td>
+    <td class="tmain" width="69%">
+      <p>Nanosecond</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="tmain">
+      <p><a href="Gehtsoft.Measurements.TimeUnit.Second.kr1.html">Second</a></p>
+    </td>
+    <td class="tmain" width="69%">
+      <p>Second</p>
+    </td>
+  </tr>
+  <tr>
+    <td class="tmain">
+      <p><a href="Gehtsoft.Measurements.TimeUnit.Week.o9G.html">Week</a></p>
+    </td>
+    <td class="tmain" width="69%">
+      <p>Week (7 days)</p>
+    </td>
+  </tr>
+</table><p>
+  <center><a href="Gehtsoft.Measurements.html">back</a></center>
+</p><script language="javascript" type="text/javascript">syncList();</script></body></html>
