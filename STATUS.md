@@ -1,6 +1,6 @@
 # Project status
 
-**As of 2026-12-17**, `main` one commit after `bc3ce7c` (the 1.1.18 release).
+**As of 2026-12-17**, `main` after `bc3ce7c` (the 1.1.18 release).
 
 This is the maintainer's snapshot: where the code stands, what is unreleased, and what is worth
 doing next. `README.md` is the user-facing document; this one is for whoever picks the project up.
@@ -12,17 +12,49 @@ doing next. `README.md` is the user-facing document; this one is for whoever pic
 | Published version | **1.1.18** (nuget.org) |
 | Version in `main` | **1.1.19**, not yet released |
 | Target | net8.0, no package dependencies |
-| Tests | **569**, all green |
+| Tests | **678**, all green |
 | Build | Release, **0 warnings** — including the trim and AOT analyzers |
 | Trimming | assembly marked trimmable, verified with a full `PublishTrimmed` run |
 | Documentation | docgen build clean, link integrity passes |
-| Unit kinds | 17 shipped enumerations, plus consumer-defined |
+| Unit kinds | 20 shipped enumerations, plus consumer-defined |
 
 ## Unreleased in 1.1.19
 
-A documentation-only fix: `AngularUnit.Thousand` was documented as 1/3000 of a circle; it is
-1/6000 (π/3000 rad), and the conversion always was. `AngularTest` now pins `360°` = `6000 ths`.
-Details in `CLAUDE/DEFECTS.md`, the log of defects reported by consumers of the library.
+The full note is in `nuget/config.xml`. Tests for all of it are in `Units1119Test`.
+
+- **Three new measurement kinds.** `TimeUnit` (ns to week, based on the nanosecond so every unit
+  converts to the base with a whole-number factor), `AreaDensityUnit` (grammage of paper and
+  fabric, and bullet sectional density) and `MomentumUnit` (momentum and impulse).
+  `UnitExtensions` gains `ToMeasurement`/`ToDecimalMeasurement` on `TimeSpan` and `ToTimeSpan` on
+  both measurement types, rounding to the 100 ns tick.
+- **Time precision, as documented on `TimeUnit`.** A `Measurement<TimeUnit>` holds whole
+  nanoseconds exactly up to about 104 days, but it compares with the 1e-12 relative tolerance, so
+  past ~1000 s one nanosecond is inside it. 1 ns resolution at any length needs
+  `DecimalMeasurement<TimeUnit>` kept in nanoseconds; converting to a larger unit divides and is
+  rounded to 28 decimal places.
+- **New `MeasurementMath` helpers:** `AreaDensity`, `SectionalDensity` (weight / d², lb/in², the
+  ballistic convention), `Weight(areaDensity, area)`, `Momentum`, `Impulse`,
+  `Velocity(momentum, weight)`. They still take time as `TimeSpan`; overloads taking
+  `Measurement<TimeUnit>` were not added.
+- **New units** in existing kinds: kN, ozf, ksi, GPa, MJ, MWh, eV, kN·m, N·cm, ozf·in, rps, °/s,
+  km/s, m/min, mm/s, µg, troy pound, pennyweight, US/UK hundredweight, dl, cl, hl, mm³, g/l,
+  Swedish streck. Factors are derived from the library's existing ones (16 ozf is exactly the
+  library's lbf, 1 ksi exactly 1000 of its psi) rather than from the exact definitions, so the
+  units stay consistent with each other.
+- **Any number of alternative names** per unit: `[Unit(name, accuracy, params string[])]` and
+  `UnitAttribute.AlternativeNames`. Parsing is case-sensitive, so the SI spellings `W`, `kW`,
+  `MW`, `Pa`, `Wh`, `kWh` did not parse before; they now do as alternatives. Formatting is
+  unchanged (`w`, `kw`, `Mw`, `pa`, `w·h`, `kw·h` stay the primary names). `arcmin` parses as MOA.
+- **Breaking, the same way `OuncesPerCubicFeet` was in 1.1.18:** `TemperatureUnit.Rankin` is
+  `[Obsolete]`, replaced by `Rankine`. It still converts, but `°R`/`R` now parse as `Rankine`,
+  `Rankin` is gone from `GetUnitNames()`, and code using it gets CS0618. `BallisticCalculator.Net`
+  does not use it.
+- Documentation fix: `AngularUnit.Thousand` is 1/6000 of a circle, not 1/3000 (details in
+  `CLAUDE/DEFECTS.md`, the log of defects reported by consumers of the library).
+- Dependencies: docgen 0.1.35; test and benchmark packages updated (AwesomeAssertions 9.6.0,
+  xunit.runner.visualstudio 4.0.2, Microsoft.NET.Test.Sdk 18.13.0, coverlet 10.1.1,
+  BenchmarkDotNet 0.15.8). The library itself still has no package dependencies.
+- Package signing moved from `nuget sign` to `smctl sign` (`nuget/sign-cloud.bat`).
 
 ## Released in 1.1.18
 
@@ -57,8 +89,8 @@ while gaining exponent support), parse failure ~14 ns, `TryFormat` ~46 ns.
 ## Repository layout
 
 ```
-Gehtsoft.Measurements/            the library (34 files)
-Gehtsoft.Measurements.Test/       xUnit + AwesomeAssertions (34 files, 569 tests)
+Gehtsoft.Measurements/            the library (37 files)
+Gehtsoft.Measurements.Test/       xUnit + AwesomeAssertions (35 files, 678 tests)
 Gehtsoft.Measurements.Benchmark/  BenchmarkDotNet, reproduces BASELINE_PERF.md
 SKILL/                            Claude Code skill teaching the library
 doc/                              docgen project; src/raw is generated, not committed
@@ -75,7 +107,7 @@ and fixed, with the release that carries each fix.
 ## Everyday commands
 
 ```bash
-dotnet test Gehtsoft.Measurements.sln                                    # 569 tests
+dotnet test Gehtsoft.Measurements.sln                                    # 678 tests
 dotnet build Gehtsoft.Measurements.sln -c Release                        # must stay warning-free
 dotnet run -c Release --project Gehtsoft.Measurements.Benchmark          # ~12 minutes
 ```

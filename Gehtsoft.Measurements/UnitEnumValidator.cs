@@ -204,8 +204,8 @@ namespace Gehtsoft.Measurements
         private static void CheckNames(UnitInfo info, List<UnitValidationFinding> findings)
         {
             CheckName(info, info.Unit.Name, "name", findings);
-            if (info.Unit.HasAlternativeName)
-                CheckName(info, info.Unit.AlternativeName, "alternative name", findings);
+            foreach (string alternativeName in info.Unit.AlternativeNames)
+                CheckName(info, alternativeName, "alternative name", findings);
         }
 
         private static void CheckName(UnitInfo info, string name, string what, List<UnitValidationFinding> findings)
@@ -320,8 +320,8 @@ namespace Gehtsoft.Measurements
                     continue;
 
                 AddName(info, info.Unit.Name, seen, findings);
-                if (info.Unit.HasAlternativeName)
-                    AddName(info, info.Unit.AlternativeName, seen, findings);
+                foreach (string alternativeName in info.Unit.AlternativeNames)
+                    AddName(info, alternativeName, seen, findings);
             }
         }
 
@@ -409,8 +409,8 @@ namespace Gehtsoft.Measurements
             where T : Enum
         {
             CheckParseRoundTrip<T>(unit, info, info.Unit.Name, findings);
-            if (info.Unit.HasAlternativeName)
-                CheckParseRoundTrip<T>(unit, info, info.Unit.AlternativeName, findings);
+            foreach (string alternativeName in info.Unit.AlternativeNames)
+                CheckParseRoundTrip<T>(unit, info, alternativeName, findings);
         }
 
         private static void CheckParseRoundTrip<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] T>(

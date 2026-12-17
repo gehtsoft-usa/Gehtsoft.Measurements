@@ -40,7 +40,7 @@ namespace Gehtsoft.Measurements.Test
         [Fact]
         public void TheUnitEnumerationsWereFound()
         {
-            gUnitTypes.Should().HaveCount(17);
+            gUnitTypes.Should().HaveCount(20);
         }
 
         [Theory]

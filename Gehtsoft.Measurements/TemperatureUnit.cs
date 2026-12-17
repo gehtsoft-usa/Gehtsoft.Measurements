@@ -1,4 +1,6 @@
-﻿namespace Gehtsoft.Measurements
+﻿using System;
+
+namespace Gehtsoft.Measurements
 {
     /// <summary>
     /// Temperature units
@@ -27,8 +29,9 @@
         Kelvin,
 
         /// <summary>
-        /// Rankin scale
+        /// Rankine scale (misspelled name kept for compatibility, use Rankine instead)
         /// </summary>
+        [Obsolete("Use TemperatureUnit.Rankine instead. This misspelled member is excluded from GetUnitNames and parsing but still converts.")]
         [Unit("°R", "R", 1)]
         [Conversion(ConversionOperation.Subtract, 459.67)]
         Rankin,
@@ -46,5 +49,12 @@
         [Unit("°De", "De", 1)]
         [Conversion(ConversionOperation.Multiply, -1.2, ConversionOperation.Add, 212)]
         Delisle,
+
+        /// <summary>
+        /// Rankine scale
+        /// </summary>
+        [Unit("°R", "R", 1)]
+        [Conversion(ConversionOperation.Subtract, 459.67)]
+        Rankine,
     }
 }

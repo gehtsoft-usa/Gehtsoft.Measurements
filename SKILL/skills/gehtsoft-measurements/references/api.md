@@ -192,6 +192,7 @@ static Measurement<T> Abs<T>(this Measurement<T> value)
 static DecimalMeasurement<T> Abs<T>(this DecimalMeasurement<T> value)
 static Measurement<AccelerationUnit> Acceleration(Measurement<VelocityUnit> velocity, TimeSpan time)
 static Measurement<AngularUnit> Acos(double value)
+static Measurement<AreaDensityUnit> AreaDensity(Measurement<WeightUnit> weight, Measurement<AreaUnit> area)
 static Measurement<AngularUnit> Asin(double value)
 static Measurement<AngularUnit> Atan(double value)
 static Measurement<T> Clamp<T>(Measurement<T> value, Measurement<T> min, Measurement<T> max)
@@ -202,11 +203,13 @@ static Measurement<DensityUnit> Density(Measurement<WeightUnit> weight, Measurem
 static Measurement<DistanceUnit> DistanceTraveled(Measurement<VelocityUnit> velocity, TimeSpan travelTime)
 static Measurement<DistanceUnit> DistanceTraveled(Measurement<AccelerationUnit> acceleration, TimeSpan travelTime)
 static Measurement<ForceUnit> Force(Measurement<WeightUnit> weight, Measurement<AccelerationUnit> acceleration)
+static Measurement<MomentumUnit> Impulse(Measurement<ForceUnit> force, TimeSpan time)
 static Measurement<EnergyUnit> KineticEnergy(Measurement<WeightUnit> weight, Measurement<VelocityUnit> velocity)
 static Measurement<T> Max<T>(Measurement<T> first, Measurement<T> second)
 static DecimalMeasurement<T> Max<T>(DecimalMeasurement<T> first, DecimalMeasurement<T> second)
 static Measurement<T> Min<T>(Measurement<T> first, Measurement<T> second)
 static DecimalMeasurement<T> Min<T>(DecimalMeasurement<T> first, DecimalMeasurement<T> second)
+static Measurement<MomentumUnit> Momentum(Measurement<WeightUnit> weight, Measurement<VelocityUnit> velocity)
 static Measurement<T> Pow<T>(this Measurement<T> value, double exp)
 static DecimalMeasurement<T> Pow<T>(this DecimalMeasurement<T> value, decimal exp)
 static Measurement<PowerUnit> Power(Measurement<TorqueUnit> torque, Measurement<RotationalSpeedUnit> rotationalSpeed)
@@ -218,6 +221,7 @@ static Measurement<T> Round<T>(this Measurement<T> value, int digits)
 static Measurement<T> Round<T>(this Measurement<T> value)
 static DecimalMeasurement<T> Round<T>(this DecimalMeasurement<T> value, int digits)
 static DecimalMeasurement<T> Round<T>(this DecimalMeasurement<T> value)
+static Measurement<AreaDensityUnit> SectionalDensity(Measurement<WeightUnit> weight, Measurement<DistanceUnit> diameter)
 static int Sign<T>(this Measurement<T> value)
 static int Sign<T>(this DecimalMeasurement<T> value)
 static double Sin(this Measurement<AngularUnit> value)
@@ -229,7 +233,9 @@ static double Tan(this DecimalMeasurement<AngularUnit> value)
 static TimeSpan TravelTime(Measurement<DistanceUnit> distance, Measurement<VelocityUnit> velocity)
 static Measurement<VelocityUnit> Velocity(Measurement<DistanceUnit> distance, TimeSpan time)
 static Measurement<VelocityUnit> Velocity(Measurement<AccelerationUnit> acceleration, TimeSpan time)
+static Measurement<VelocityUnit> Velocity(Measurement<MomentumUnit> momentum, Measurement<WeightUnit> weight)
 static Measurement<WeightUnit> Weight(Measurement<DensityUnit> density, Measurement<VolumeUnit> volume)
+static Measurement<WeightUnit> Weight(Measurement<AreaDensityUnit> areaDensity, Measurement<AreaUnit> area)
 ```
 
 ## UnitAttribute  (class)
@@ -237,8 +243,10 @@ static Measurement<WeightUnit> Weight(Measurement<DensityUnit> density, Measurem
 ```csharp
 ctor(string name, int defaultAccuracy)
 ctor(string name, string alternativeName, int defaultAccuracy)
+ctor(string name, int defaultAccuracy, params string[] alternativeNames)
 string AlterantiveName { get; set; }     // OBSOLETE
 string AlternativeName { get; set; }
+IReadOnlyList<string> AlternativeNames { get; }
 int DefaultAccuracy { get; set; }
 bool HasAlternativeName { get; }
 string Name { get; set; }
@@ -260,6 +268,10 @@ static IEnumerable<Measurement<T>> As<T>(this IEnumerable<double> values, T unit
 static DecimalMeasurement<T> AsDecimal<T>(this decimal value, T unit)
 static Measurement<T> New<T>(this T unit, double value)
 static DecimalMeasurement<T> NewDecimal<T>(this T unit, decimal value)
+static DecimalMeasurement<TimeUnit> ToDecimalMeasurement(this TimeSpan value, TimeUnit unit = TimeUnit.Second)
+static Measurement<TimeUnit> ToMeasurement(this TimeSpan value, TimeUnit unit = TimeUnit.Second)
+static TimeSpan ToTimeSpan(this Measurement<TimeUnit> value)
+static TimeSpan ToTimeSpan(this DecimalMeasurement<TimeUnit> value)
 ```
 
 ## UnitValidationFinding  (class)

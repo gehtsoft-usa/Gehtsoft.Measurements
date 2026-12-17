@@ -10,7 +10,7 @@ namespace Gehtsoft.Measurements
         /// <summary>
         /// Pascal
         /// </summary>
-        [Unit("pa", 0)]
+        [Unit("pa", 0, "Pa")]
         [Conversion(ConversionOperation.Base)]
         Pascal,
 
@@ -119,5 +119,19 @@ namespace Gehtsoft.Measurements
         [Unit("psf", "lbf/ft2", 2)]
         [Conversion(ConversionOperation.Multiply, 6894.757293168 / 144)]
         PoundsPerSquareFoot,
+
+        /// <summary>
+        /// Kilopound per square inch (thousand psi)
+        /// </summary>
+        [Unit("ksi", 3)]
+        [Conversion(ConversionOperation.Multiply, 6894.76 * 1000)]
+        KilopoundsPerSquareInch,
+
+        /// <summary>
+        /// Gigapascal
+        /// </summary>
+        [Unit("GPa", 3)]
+        [Conversion(ConversionOperation.Multiply, 1e9)]
+        Gigapascal,
     }
 }

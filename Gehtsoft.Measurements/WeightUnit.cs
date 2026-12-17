@@ -119,5 +119,40 @@ namespace Gehtsoft.Measurements
         [Unit("slug", 3)]
         [Conversion(ConversionOperation.Multiply, 14.5939029372 * 15432.3583529)]
         Slug,
+
+        /// <summary>
+        /// Microgram
+        /// </summary>
+        [Unit("µg", 0, "ug", "mcg")]
+        [Conversion(ConversionOperation.Multiply, 15.4323583529 / 1_000_000)]
+        Microgram,
+
+        /// <summary>
+        /// Troy pound (12 troy ounces, 5760 grains)
+        /// </summary>
+        [Unit("tr.lb", 3)]
+        [Conversion(ConversionOperation.Multiply, 5760)]
+        TroyPound,
+
+        /// <summary>
+        /// Pennyweight (1/20 of a troy ounce, 24 grains)
+        /// </summary>
+        [Unit("dwt", 2)]
+        [Conversion(ConversionOperation.Multiply, 24)]
+        Pennyweight,
+
+        /// <summary>
+        /// US (short) hundredweight, 100 pounds
+        /// </summary>
+        [Unit("us.cwt", 3)]
+        [Conversion(ConversionOperation.Multiply, 100 * 7000)]
+        USHundredweight,
+
+        /// <summary>
+        /// UK (long) hundredweight, 112 pounds
+        /// </summary>
+        [Unit("uk.cwt", 3)]
+        [Conversion(ConversionOperation.Multiply, 112 * 7000)]
+        UKHundredweight,
     }
 }

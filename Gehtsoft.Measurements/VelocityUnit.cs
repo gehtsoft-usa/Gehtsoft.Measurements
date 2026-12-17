@@ -60,5 +60,26 @@ namespace Gehtsoft.Measurements
         [Unit("ft/min", 1)]
         [Conversion(ConversionOperation.Multiply, 0.3048 / 60)]
         FeetPerMinute,
+
+        /// <summary>
+        /// Kilometers per second
+        /// </summary>
+        [Unit("km/s", 3)]
+        [Conversion(ConversionOperation.Multiply, 1000)]
+        KilometersPerSecond,
+
+        /// <summary>
+        /// Meters per minute
+        /// </summary>
+        [Unit("m/min", 1)]
+        [Conversion(ConversionOperation.Divide, 60)]
+        MetersPerMinute,
+
+        /// <summary>
+        /// Millimeters per second
+        /// </summary>
+        [Unit("mm/s", 1)]
+        [Conversion(ConversionOperation.Divide, 1000)]
+        MillimetersPerSecond,
     }
 }

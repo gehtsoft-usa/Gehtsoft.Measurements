@@ -29,17 +29,20 @@ namespace Gehtsoft.Measurements.Test
         {
             typeof(AccelerationUnit),
             typeof(AngularUnit),
+            typeof(AreaDensityUnit),
             typeof(AreaUnit),
             typeof(DensityUnit),
             typeof(DistanceUnit),
             typeof(EnergyUnit),
             typeof(ForceUnit),
             typeof(GasConsumptionUnit),
+            typeof(MomentumUnit),
             typeof(PowerUnit),
             typeof(PressureUnit),
             typeof(RotationalSpeedUnit),
             typeof(SolidAngularUnit),
             typeof(TemperatureUnit),
+            typeof(TimeUnit),
             typeof(TorqueUnit),
             typeof(VelocityUnit),
             typeof(VolumeUnit),
@@ -182,9 +185,7 @@ namespace Gehtsoft.Measurements.Test
                 if (attribute == null)
                     continue;
 
-                string[] names = attribute.HasAlternativeName
-                    ? new[] { attribute.Name, attribute.AlternativeName }
-                    : new[] { attribute.Name };
+                string[] names = new[] { attribute.Name }.Concat(attribute.AlternativeNames).ToArray();
 
                 yield return (Enum.ToObject(unitType, field.GetRawConstantValue()), attribute.Name, names, attribute.DefaultAccuracy);
             }

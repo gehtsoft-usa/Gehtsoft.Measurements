@@ -36,14 +36,14 @@ namespace Gehtsoft.Measurements
         /// <summary>
         /// Watt-hour
         /// </summary>
-        [Unit("w·h", "wh", 0)]
+        [Unit("w·h", 0, "wh", "W·h", "Wh")]
         [Conversion(ConversionOperation.Multiply, 3600)]
         Wh,
 
         /// <summary>
         /// Kilowatt-hour
         /// </summary>
-        [Unit("kw·h", "kwh", 0)]
+        [Unit("kw·h", 0, "kwh", "kW·h", "kWh")]
         [Conversion(ConversionOperation.Multiply, 3600000)]
         kWh,
 
@@ -74,5 +74,26 @@ namespace Gehtsoft.Measurements
         [Unit("erg", 0)]
         [Conversion(ConversionOperation.Divide, 10_000_000)]
         Erg,
+
+        /// <summary>
+        /// Megajoule
+        /// </summary>
+        [Unit("MJ", 3)]
+        [Conversion(ConversionOperation.Multiply, 1_000_000)]
+        Megajoule,
+
+        /// <summary>
+        /// Megawatt-hour
+        /// </summary>
+        [Unit("MW·h", 3, "MWh", "MW-h")]
+        [Conversion(ConversionOperation.Multiply, 3_600_000_000)]
+        MWh,
+
+        /// <summary>
+        /// Electronvolt
+        /// </summary>
+        [Unit("eV", 3)]
+        [Conversion(ConversionOperation.Multiply, 1.602176634e-19)]
+        Electronvolt,
     }
 }

@@ -137,5 +137,33 @@ namespace Gehtsoft.Measurements
         [Unit("cup", 1)]
         [Conversion(ConversionOperation.Multiply, 8 * 29.5735295625)]
         Cup,
+
+        /// <summary>
+        /// Deciliter
+        /// </summary>
+        [Unit("dl", 2)]
+        [Conversion(ConversionOperation.Multiply, 100)]
+        Deciliter,
+
+        /// <summary>
+        /// Centiliter
+        /// </summary>
+        [Unit("cl", 1)]
+        [Conversion(ConversionOperation.Multiply, 10)]
+        Centiliter,
+
+        /// <summary>
+        /// Hectoliter
+        /// </summary>
+        [Unit("hl", 3)]
+        [Conversion(ConversionOperation.Multiply, 100_000)]
+        Hectoliter,
+
+        /// <summary>
+        /// Cubic millimeter
+        /// </summary>
+        [Unit("mm³", 0, "mm3")]
+        [Conversion(ConversionOperation.Divide, 1000)]
+        CubicMillimeter,
     }
 }

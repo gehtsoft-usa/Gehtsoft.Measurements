@@ -363,7 +363,7 @@ namespace Gehtsoft.Measurements.Test
         }
 
         [Fact]
-        public void AllSeventeenLibraryUnitEnumerationsAreCovered()
-            => LibraryUnitTypes.Should().HaveCount(17);
+        public void AllTwentyLibraryUnitEnumerationsAreCovered()
+            => LibraryUnitTypes.Should().HaveCount(20);
     }
 }

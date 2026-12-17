@@ -22,7 +22,7 @@
         /// <summary>
         /// Minutes of angle (1/60 of a degree)
         /// </summary>
-        [Unit("moa", 2)]
+        [Unit("moa", 2, "arcmin")]
         [Conversion(ConversionOperation.Divide, 10800, ConversionOperation.Multiply, 3.14159265358979)]
         //1/3600 of circle
         MOA,
@@ -91,5 +91,12 @@
         [Unit("arcsec", 1)]
         [Conversion(ConversionOperation.Divide, 648000, ConversionOperation.Multiply, 3.14159265358979)]
         ArcSecond,
+
+        /// <summary>
+        /// Swedish streck (1/6300 of a circle)
+        /// </summary>
+        [Unit("streck", 2)]
+        [Conversion(ConversionOperation.Divide, 3150, ConversionOperation.Multiply, 3.14159265358979)]
+        Streck,
     }
 }

@@ -1,6 +1,6 @@
 # The shipped unit enumerations
 
-Every unit of all 17 enumerations the library ships, generated from the assembly so the member
+Every unit of all 20 enumerations the library ships, generated from the assembly so the member
 names and the parse names are exactly right. Look a member up here rather than guessing it —
 several are not what you would expect.
 
@@ -42,7 +42,7 @@ Base unit: `AngularUnit.Radian`
 |---|---|---|---|---|
 | `Radian` | `rad` |  | 6 | **base** |
 | `Degree` | `°` | `deg` | 4 |  |
-| `MOA` | `moa` |  | 2 |  |
+| `MOA` | `moa` | `arcmin` | 2 |  |
 | `Mil` | `mil` |  | 2 |  |
 | `MRad` | `mrad` |  | 2 |  |
 | `Thousand` | `ths` |  | 2 |  |
@@ -52,6 +52,21 @@ Base unit: `AngularUnit.Radian`
 | `Turn` | `turn` |  | 0 |  |
 | `Gradian` | `gon` | `ᵍ` | 0 |  |
 | `ArcSecond` | `arcsec` |  | 1 |  |
+| `Streck` | `streck` |  | 2 |  |
+
+## AreaDensityUnit
+
+Base unit: `AreaDensityUnit.KilogramPerSquareMeter`
+
+| Member | Name | Alternative | Accuracy | |
+|---|---|---|---|---|
+| `KilogramPerSquareMeter` | `kg/m²` | `kg/m2` | 3 | **base** |
+| `GramPerSquareMeter` | `g/m²` | `g/m2`, `gsm` | 1 |  |
+| `GramPerSquareCentimeter` | `g/cm²` | `g/cm2` | 3 |  |
+| `GramPerSquareMillimeter` | `g/mm²` | `g/mm2` | 3 |  |
+| `PoundPerSquareInch` | `lb/in²` | `lb/in2` | 3 |  |
+| `PoundPerSquareFoot` | `lb/ft²` | `lb/ft2` | 3 |  |
+| `OuncePerSquareYard` | `oz/yd²` | `oz/yd2` | 2 |  |
 
 ## AreaUnit
 
@@ -86,6 +101,7 @@ Base unit: `DensityUnit.KilogramPerCubicMeter`
 | `KilogramPerLiter` | `kg/l` |  | 3 |  |
 | `PoundsPerGallon` | `lb/gal` |  | 2 |  |
 | `OuncesPerCubicInch` | `oz/in³` | `oz/in3` | 0 |  |
+| `GramPerLiter` | `g/l` |  | 3 |  |
 
 ## DistanceUnit
 
@@ -123,12 +139,15 @@ Base unit: `EnergyUnit.Joule`
 | `Joule` | `J` |  | 0 | **base** |
 | `BTU` | `BTU` |  | 0 |  |
 | `HpH` | `hp·h` | `hp-h` | 0 |  |
-| `Wh` | `w·h` | `wh` | 0 |  |
-| `kWh` | `kw·h` | `kwh` | 0 |  |
+| `Wh` | `w·h` | `wh`, `W·h`, `Wh` | 0 |  |
+| `kWh` | `kw·h` | `kwh`, `kW·h`, `kWh` | 0 |  |
 | `Kilojoule` | `kJ` |  | 0 |  |
 | `Calorie` | `cal` |  | 0 |  |
 | `Kilocalorie` | `kcal` |  | 0 |  |
 | `Erg` | `erg` |  | 0 |  |
+| `Megajoule` | `MJ` |  | 3 |  |
+| `MWh` | `MW·h` | `MWh`, `MW-h` | 3 |  |
+| `Electronvolt` | `eV` |  | 3 |  |
 
 ## ForceUnit
 
@@ -141,6 +160,8 @@ Base unit: `ForceUnit.Newton`
 | `KilogramForce` | `kp` |  | 3 |  |
 | `PoundForce` | `lbf` |  | 3 |  |
 | `Poundal` | `pdl` |  | 3 |  |
+| `Kilonewton` | `kN` |  | 3 |  |
+| `OunceForce` | `ozf` |  | 3 |  |
 
 ## GasConsumptionUnit
 
@@ -154,20 +175,32 @@ Base unit: `GasConsumptionUnit.LiterPerKm`
 | `KilometersPerLiter` | `km/l` |  | 1 |  |
 | `ImperialMilesPerGallon` | `imp.mpg` | `imp.mi/gal` | 1 |  |
 
+## MomentumUnit
+
+Base unit: `MomentumUnit.NewtonSecond`
+
+| Member | Name | Alternative | Accuracy | |
+|---|---|---|---|---|
+| `NewtonSecond` | `N·s` | `N-s`, `kg·m/s`, `kg-m/s` | 3 | **base** |
+| `DyneSecond` | `dyn·s` | `dyn-s`, `g·cm/s`, `g-cm/s` | 1 |  |
+| `KilogramForceSecond` | `kgf·s` | `kgf-s` | 3 |  |
+| `PoundForceSecond` | `lbf·s` | `lbf-s` | 3 |  |
+| `PoundFootPerSecond` | `lb·ft/s` | `lb-ft/s` | 3 |  |
+
 ## PowerUnit
 
 Base unit: `PowerUnit.Watt`
 
 | Member | Name | Alternative | Accuracy | |
 |---|---|---|---|---|
-| `Watt` | `w` |  | 1 | **base** |
+| `Watt` | `w` | `W` | 1 | **base** |
 | `MetricHoursePower` | `ps` |  | 1 | obsolete |
 | `MechanicalHoursePower` | `hp` |  | 1 | obsolete |
 | `FootPound` | `ft⋅lbf` | `ft-lbf` | 1 |  |
 | `MetricHorsePower` | `ps` |  | 1 |  |
 | `MechanicalHorsePower` | `hp` |  | 1 |  |
-| `Kilowatt` | `kw` |  | 1 |  |
-| `Megawatt` | `Mw` |  | 3 |  |
+| `Kilowatt` | `kw` | `kW` | 1 |  |
+| `Megawatt` | `Mw` | `MW` | 3 |  |
 | `BTUPerHour` | `BTU/h` |  | 1 |  |
 
 ## PressureUnit
@@ -176,7 +209,7 @@ Base unit: `PressureUnit.Pascal`
 
 | Member | Name | Alternative | Accuracy | |
 |---|---|---|---|---|
-| `Pascal` | `pa` |  | 0 | **base** |
+| `Pascal` | `pa` | `Pa` | 0 | **base** |
 | `KiloPascal` | `kPa` |  | 1 |  |
 | `Bar` | `bar` |  | 3 |  |
 | `Millibar` | `mbar` |  | 1 |  |
@@ -192,6 +225,8 @@ Base unit: `PressureUnit.Pascal`
 | `Torr` | `torr` |  | 2 |  |
 | `InchesOfWater` | `inH2O` |  | 2 |  |
 | `PoundsPerSquareFoot` | `psf` | `lbf/ft2` | 2 |  |
+| `KilopoundsPerSquareInch` | `ksi` |  | 3 |  |
+| `Gigapascal` | `GPa` |  | 3 |  |
 
 ## RotationalSpeedUnit
 
@@ -202,6 +237,8 @@ Base unit: `RotationalSpeedUnit.RadianPerSecond`
 | `RadianPerSecond` | `rad/s` |  | 3 | **base** |
 | `RevolutionsPerMinute` | `rpm` |  | 1 |  |
 | `Hertz` | `Hz` |  | 3 |  |
+| `RevolutionsPerSecond` | `rps` |  | 3 |  |
+| `DegreePerSecond` | `°/s` | `deg/s` | 2 |  |
 
 ## SolidAngularUnit
 
@@ -222,9 +259,25 @@ Base unit: `TemperatureUnit.Fahrenheit`
 | `Fahrenheit` | `°F` | `F` | 1 | **base** |
 | `Celsius` | `°C` | `C` | 1 |  |
 | `Kelvin` | `°K` | `K` | 1 |  |
-| `Rankin` | `°R` | `R` | 1 |  |
+| `Rankin` | `°R` | `R` | 1 | obsolete |
 | `Reaumur` | `°Re` | `Re` | 1 |  |
 | `Delisle` | `°De` | `De` | 1 |  |
+| `Rankine` | `°R` | `R` | 1 |  |
+
+## TimeUnit
+
+Base unit: `TimeUnit.Nanosecond`
+
+| Member | Name | Alternative | Accuracy | |
+|---|---|---|---|---|
+| `Nanosecond` | `ns` |  | 0 | **base** |
+| `Microsecond` | `µs` | `us` | 3 |  |
+| `Millisecond` | `ms` |  | 3 |  |
+| `Second` | `s` | `sec` | 3 |  |
+| `Minute` | `min` |  | 3 |  |
+| `Hour` | `h` | `hr` | 3 |  |
+| `Day` | `d` | `day` | 3 |  |
+| `Week` | `wk` | `week` | 3 |  |
 
 ## TorqueUnit
 
@@ -236,6 +289,9 @@ Base unit: `TorqueUnit.NewtonMeter`
 | `KilogramForceMeter` | `kgf·m` | `kgf-m` | 3 |  |
 | `FootPoundForce` | `ft·lbf` | `ft-lbf` | 3 |  |
 | `InchPoundForce` | `in·lbf` | `in-lbf` | 3 |  |
+| `KilonewtonMeter` | `kN·m` | `kN-m` | 3 |  |
+| `NewtonCentimeter` | `N·cm` | `N-cm` | 2 |  |
+| `OunceForceInch` | `ozf·in` | `ozf-in` | 2 |  |
 
 ## VelocityUnit
 
@@ -251,6 +307,9 @@ Base unit: `VelocityUnit.MetersPerSecond`
 | `InchesPerSecond` | `in/s` |  | 1 |  |
 | `CentimetersPerSecond` | `cm/s` |  | 1 |  |
 | `FeetPerMinute` | `ft/min` |  | 1 |  |
+| `KilometersPerSecond` | `km/s` |  | 3 |  |
+| `MetersPerMinute` | `m/min` |  | 1 |  |
+| `MillimetersPerSecond` | `mm/s` |  | 1 |  |
 
 ## VolumeUnit
 
@@ -277,6 +336,10 @@ Base unit: `VolumeUnit.Milliliter`
 | `Teaspoon` | `tsp` |  | 1 |  |
 | `Tablespoon` | `tbsp` |  | 1 |  |
 | `Cup` | `cup` |  | 1 |  |
+| `Deciliter` | `dl` |  | 2 |  |
+| `Centiliter` | `cl` |  | 1 |  |
+| `Hectoliter` | `hl` |  | 3 |  |
+| `CubicMillimeter` | `mm³` | `mm3` | 0 |  |
 
 ## WeightUnit
 
@@ -300,4 +363,8 @@ Base unit: `WeightUnit.Grain`
 | `Stone` | `st` |  | 2 |  |
 | `Carat` | `ct` |  | 2 |  |
 | `Slug` | `slug` |  | 3 |  |
-
+| `Microgram` | `µg` | `ug`, `mcg` | 0 |  |
+| `TroyPound` | `tr.lb` |  | 3 |  |
+| `Pennyweight` | `dwt` |  | 2 |  |
+| `USHundredweight` | `us.cwt` |  | 3 |  |
+| `UKHundredweight` | `uk.cwt` |  | 3 |  |

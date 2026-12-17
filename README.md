@@ -190,6 +190,9 @@ enum MyWeightUnit
 }
 ```
 
+A unit may have alternative names, which parsing accepts but formatting never produces:
+`[Unit("kg", 3, "kgs", "kilo")]`. Names are case-sensitive.
+
 `Measurement<MyWeightUnit>` then works immediately — the conversion, parsing and formatting code
 is generated once per unit type at runtime.
 
@@ -234,7 +237,7 @@ value it follows.
 Beyond checking the declaration, the validator exercises the conversions: it converts sample
 values to the base unit and back, and it formats a value in every name of every unit and parses
 it again. That is what catches a custom conversion whose reverse operation is wrong, which no
-amount of reading the declaration will show. All 17 unit kinds shipped with the library are
+amount of reading the declaration will show. All 20 unit kinds shipped with the library are
 validated by it in the test suite.
 
 ## Trimming and ahead-of-time compilation

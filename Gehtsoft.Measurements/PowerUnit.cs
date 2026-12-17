@@ -10,7 +10,7 @@ namespace Gehtsoft.Measurements
         /// <summary>
         /// Watt
         /// </summary>
-        [Unit("w", 1)]
+        [Unit("w", 1, "W")]
         [Conversion(ConversionOperation.Base)]
         Watt,
 
@@ -54,14 +54,14 @@ namespace Gehtsoft.Measurements
         /// <summary>
         /// Kilowatt
         /// </summary>
-        [Unit("kw", 1)]
+        [Unit("kw", 1, "kW")]
         [Conversion(ConversionOperation.Multiply, 1000)]
         Kilowatt,
 
         /// <summary>
         /// Megawatt
         /// </summary>
-        [Unit("Mw", 3)]
+        [Unit("Mw", 3, "MW")]
         [Conversion(ConversionOperation.Multiply, 1_000_000)]
         Megawatt,
 

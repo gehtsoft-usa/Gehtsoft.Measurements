@@ -35,9 +35,10 @@ skill folder itself, not the whole `SKILL/` repository folder.
 
 ## Keeping it up to date
 
-The skill describes a specific version of the library. It was written against **1.1.18**, which
+The skill describes a specific version of the library. It was written against **1.1.19**. 1.1.18
 is the first version with the span parse API, `UnitEnumValidator`, and the compact JSON
-converter. Against 1.1.17 or earlier, the parsing, formatting and validation sections describe
+converter; 1.1.19 adds `TimeUnit`, `AreaDensityUnit`, `MomentumUnit`, units with several
+alternative names, and the helpers that go with them. Against 1.1.17 or earlier, the parsing, formatting and validation sections describe
 API that does not exist yet.
 
 When the library changes, edit `skills/gehtsoft-measurements/SKILL.md` and copy it over the

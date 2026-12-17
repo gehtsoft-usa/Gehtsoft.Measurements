@@ -117,8 +117,8 @@ namespace Gehtsoft.Measurements
                 UnitAttribute attribute = fields[i].GetCustomAttribute<UnitAttribute>();
                 T value = (T)fields[i].GetRawConstantValue();
                 AddParseName(list, type, fields[i].Name, attribute.Name, value);
-                if (attribute.HasAlternativeName)
-                    AddParseName(list, type, fields[i].Name, attribute.AlternativeName, value);
+                foreach (string alternativeName in attribute.AlternativeNames)
+                    AddParseName(list, type, fields[i].Name, alternativeName, value);
             }
             return list.ToArray();
         }

@@ -74,5 +74,12 @@ namespace Gehtsoft.Measurements
         [Unit("oz/in³", "oz/in3", 0)]
         [Conversion(ConversionOperation.Multiply, 1729.994)]
         OuncesPerCubicInch,
+
+        /// <summary>
+        /// Gram per liter (equal to kilogram per cubic meter)
+        /// </summary>
+        [Unit("g/l", 3)]
+        [Conversion(ConversionOperation.Multiply, 1)]
+        GramPerLiter,
     }
 }

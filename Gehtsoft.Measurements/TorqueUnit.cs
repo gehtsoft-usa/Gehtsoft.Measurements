@@ -32,5 +32,26 @@ namespace Gehtsoft.Measurements
         [Unit("in·lbf", "in-lbf", 3)]
         [Conversion(ConversionOperation.Multiply, 1.3558179483314 / 12)]
         InchPoundForce,
+
+        /// <summary>
+        /// Kilonewton-meter
+        /// </summary>
+        [Unit("kN·m", 3, "kN-m")]
+        [Conversion(ConversionOperation.Multiply, 1000)]
+        KilonewtonMeter,
+
+        /// <summary>
+        /// Newton-centimeter
+        /// </summary>
+        [Unit("N·cm", 2, "N-cm")]
+        [Conversion(ConversionOperation.Divide, 100)]
+        NewtonCentimeter,
+
+        /// <summary>
+        /// Ounce-force inch
+        /// </summary>
+        [Unit("ozf·in", 2, "ozf-in")]
+        [Conversion(ConversionOperation.Multiply, 1.3558179483314 / 12 / 16)]
+        OunceForceInch,
     }
 }

@@ -6,7 +6,7 @@ description: Use the Gehtsoft.Measurements .NET library for strongly typed measu
 # Gehtsoft.Measurements
 
 A .NET library for values that carry a unit: `300yd`, `168gr`, `1.5MOA`. It converts between
-units, does arithmetic across them, and reads and writes them as text. Written against **1.1.18**.
+units, does arithmetic across them, and reads and writes them as text. Written against **1.1.19**.
 
 Full API reference: https://docs.gehtsoftusa.com/Gehtsoft.Measurements/ — consult it for members
 this skill does not cover.
@@ -165,6 +165,20 @@ MeasurementMath.Weight(density, volume);                              // -> kg
 MeasurementMath.Pressure(weight, area);                              // -> psi
 MeasurementMath.RectangleArea(width, height);                         // -> m²
 MeasurementMath.RectangularPrismVolume(area, depth);                  // -> m³
+MeasurementMath.AreaDensity(weight, area);                            // -> kg/m²
+MeasurementMath.Weight(areaDensity, area);                            // -> kg
+MeasurementMath.SectionalDensity(bulletWeight, bulletDiameter);       // -> lb/in², weight / d²
+MeasurementMath.Momentum(weight, velocity);                           // -> N·s
+MeasurementMath.Impulse(force, time);                                 // -> N·s
+MeasurementMath.Velocity(momentum, weight);                           // -> m/s
+
+// time is a TimeSpan in these helpers; TimeUnit (since 1.1.19) is a measurement of its own,
+// based on the nanosecond, and converts to and from TimeSpan (rounded to the 100 ns tick)
+Measurement<TimeUnit> t1 = TimeSpan.FromMilliseconds(1500).ToMeasurement();      // 1.5 s
+DecimalMeasurement<TimeUnit> t2 = TimeSpan.FromTicks(1).ToDecimalMeasurement(TimeUnit.Nanosecond); // 100 ns
+TimeSpan span = 250.As(TimeUnit.Millisecond).ToTimeSpan();
+// a double time measurement compares with a 1e-12 relative tolerance, so past ~1000 s it cannot
+// tell 1 ns apart; use DecimalMeasurement<TimeUnit> kept in nanoseconds when 1 ns must count
 
 // 200 N·m at 3000 rpm is 62.8 kW
 var kw = MeasurementMath.Power(200.As(TorqueUnit.NewtonMeter),
@@ -342,9 +356,12 @@ public enum MyWeightUnit
 }
 ```
 
-`[Unit(name, accuracy)]` or `[Unit(name, alternativeName, accuracy)]`. The name is what parsing
-accepts and formatting produces; the accuracy is the decimal places used by the `"ND"` format.
-The alternative name parses but is never produced.
+`[Unit(name, accuracy)]`, `[Unit(name, alternativeName, accuracy)]`, or, for any number of
+alternative names, `[Unit(name, accuracy, "alt1", "alt2", ...)]` (since 1.1.19). The name is what
+parsing accepts and formatting produces; the accuracy is the decimal places used by the `"ND"`
+format. Alternative names parse but are never produced. Names are matched case-sensitively, so
+`w` and `W` are different names; the library's own `PowerUnit.Watt` is `w` with `W` as an
+alternative.
 
 `[Conversion(...)]` describes how to get **from your unit to the base unit**, as one or two
 operations. The reverse is derived by inverting them in reverse order, so you never write it.
@@ -371,7 +388,7 @@ Rules the machinery relies on, each of which the validator checks:
   obsolete member still converts and formats, but is excluded from `GetUnitNames()` and from
   parsing, so it can share the replacement's name without colliding.
 
-`references/units.md` lists every unit of all 17 shipped enumerations with its names, default
+`references/units.md` lists every unit of all 20 shipped enumerations with its names, default
 accuracy and base unit — consult it rather than guessing a member name, because several are not
 what you would expect (`AccelerationUnit` is based on the gal, `TemperatureUnit` on Fahrenheit).
 
@@ -456,7 +473,7 @@ signature.
 - **`references/api.md`** — every public type and member with its signature, generated from the
   assembly. Go here for anything this file does not show, before reaching for the documentation
   site.
-- **`references/units.md`** — all 17 shipped unit enumerations: every member, its names, its
+- **`references/units.md`** — all 20 shipped unit enumerations: every member, its names, its
   default accuracy, and which member is the base. Use it to get a member name right.
 - **`references/conversions.md`** — what each `ConversionOperation` computes in both directions,
   worked examples for affine and trigonometric units, and the custom conversion interfaces.

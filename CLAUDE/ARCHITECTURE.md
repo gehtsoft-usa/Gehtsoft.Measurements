@@ -12,7 +12,7 @@ velocities, gas consumption).
 ```
 Gehtsoft.Measurements.sln
 ├── Gehtsoft.Measurements/          # the library (net8.0)
-├── Gehtsoft.Measurements.Test/     # xUnit tests (net8.0, AwesomeAssertions 9.5.0)
+├── Gehtsoft.Measurements.Test/     # xUnit tests (net8.0, AwesomeAssertions 9.6.0)
 ├── doc/                            # documentation
 ├── nuget/                          # packaging assets
 └── .github workflows → MyGet feed  # CI publishes to MyGet (see commit f7a30c7)
@@ -90,15 +90,21 @@ IMPROVEMENTS.md A4).
   Sqrt/Pow/Abs/Sign, and cross-dimension physics helpers (Velocity,
   KineticEnergy, RectangleArea, prism volume, Pressure, TravelTime,
   DistanceTraveled). Cross-dimension results are computed in SI and returned
-  in SI units. Time is represented by `System.TimeSpan`, not a unit enum.
+  in SI units. The helpers take time as `System.TimeSpan`; since 1.1.19 there is also
+  `TimeUnit` (base: nanosecond), with `ToMeasurement`/`ToDecimalMeasurement`/`ToTimeSpan`
+  in `UnitExtensions` to move between the two (rounded to the 100 ns tick).
 - **`UnitExtensions`** (UnitExtensions.cs) — fluent constructors:
   `DistanceUnit.Meter.New(10)`, `10.0.As(DistanceUnit.Meter)`,
   `IEnumerable<double>.As(unit)`, decimal variants.
 
-## Unit enums (17)
-Acceleration, Angular, Area, Density, Distance, Energy, Force,
-GasConsumption, Power, Pressure, RotationalSpeed, SolidAngular, Temperature,
-Torque, Velocity, Volume, Weight.
+## Unit enums (20)
+Acceleration, Angular, Area, AreaDensity, Density, Distance, Energy, Force,
+GasConsumption, Momentum, Power, Pressure, RotationalSpeed, SolidAngular,
+Temperature, Time, Torque, Velocity, Volume, Weight.
+
+A unit may carry any number of alternative names
+(`[Unit(name, accuracy, params string[] alternativeNames)]`, since 1.1.19); all of them
+parse, only the primary name formats. Names are matched case-sensitively.
 
 Base units are chosen per-domain rather than uniformly SI — e.g. Distance's
 base is the **inch**, Weight's is the **grain**, Temperature's is
@@ -123,7 +129,7 @@ those exist in the op-code set.
    (tests exercise this via `TestConversion.cs` / `TestConversion2.cs`).
 
 ## Testing
-xUnit + AwesomeAssertions 9.5.0 (the free Apache-2.0 fork of FluentAssertions;
+xUnit + AwesomeAssertions 9.6.0 (the free Apache-2.0 fork of FluentAssertions;
 migrated off FluentAssertions 7.2.0, which went to a paid license at v8).
 One test file per unit enum checking conversion factors, plus core-class tests
 (parsing, serialization, operators, both double and decimal variants) and

@@ -401,5 +401,67 @@ namespace Gehtsoft.Measurements
         /// <returns></returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Measurement<DistanceUnit> DistanceTraveled(Measurement<AccelerationUnit> acceleration, TimeSpan travelTime) => new Measurement<DistanceUnit>(Velocity(acceleration, travelTime).In(VelocityUnit.MetersPerSecond) / 2 * travelTime.TotalSeconds, DistanceUnit.Meter);
+
+        /// <summary>
+        /// Calculate the area density of a mass spread over an area
+        /// </summary>
+        /// <param name="weight">Mass</param>
+        /// <param name="area">Area</param>
+        /// <returns></returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Measurement<AreaDensityUnit> AreaDensity(Measurement<WeightUnit> weight, Measurement<AreaUnit> area) => new Measurement<AreaDensityUnit>(weight.In(WeightUnit.Kilogram) / area.In(AreaUnit.SquareMeter), AreaDensityUnit.KilogramPerSquareMeter);
+
+        /// <summary>
+        /// Calculate the mass of an area of a material of the specified area density
+        /// </summary>
+        /// <param name="areaDensity">Area density</param>
+        /// <param name="area">Area</param>
+        /// <returns></returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Measurement<WeightUnit> Weight(Measurement<AreaDensityUnit> areaDensity, Measurement<AreaUnit> area) => new Measurement<WeightUnit>(areaDensity.In(AreaDensityUnit.KilogramPerSquareMeter) * area.In(AreaUnit.SquareMeter), WeightUnit.Kilogram);
+
+        /// <summary>
+        /// Calculate the sectional density of a projectile
+        ///
+        /// The sectional density is the weight divided by the square of the diameter, without the factor
+        /// of pi/4 a cross-section area would have. That is the ballistic convention, and the one the
+        /// ballistic coefficients of the standard drag tables are based on. The result is in pounds per square inch.
+        /// </summary>
+        /// <param name="weight">The weight of the projectile</param>
+        /// <param name="diameter">The diameter of the projectile</param>
+        /// <returns></returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Measurement<AreaDensityUnit> SectionalDensity(Measurement<WeightUnit> weight, Measurement<DistanceUnit> diameter)
+        {
+            double d = diameter.In(DistanceUnit.Inch);
+            return new Measurement<AreaDensityUnit>(weight.In(WeightUnit.Pound) / (d * d), AreaDensityUnit.PoundPerSquareInch);
+        }
+
+        /// <summary>
+        /// Calculate the momentum of a mass moving at a velocity
+        /// </summary>
+        /// <param name="weight">Mass</param>
+        /// <param name="velocity">Velocity</param>
+        /// <returns></returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Measurement<MomentumUnit> Momentum(Measurement<WeightUnit> weight, Measurement<VelocityUnit> velocity) => new Measurement<MomentumUnit>(weight.In(WeightUnit.Kilogram) * velocity.In(VelocityUnit.MetersPerSecond), MomentumUnit.NewtonSecond);
+
+        /// <summary>
+        /// Calculate the impulse of a constant force acting for the specified time
+        /// </summary>
+        /// <param name="force">Force</param>
+        /// <param name="time">Time</param>
+        /// <returns></returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Measurement<MomentumUnit> Impulse(Measurement<ForceUnit> force, TimeSpan time) => new Measurement<MomentumUnit>(force.In(ForceUnit.Newton) * time.TotalSeconds, MomentumUnit.NewtonSecond);
+
+        /// <summary>
+        /// Calculate the velocity of a mass which has the specified momentum
+        /// </summary>
+        /// <param name="momentum">Momentum</param>
+        /// <param name="weight">Mass</param>
+        /// <returns></returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Measurement<VelocityUnit> Velocity(Measurement<MomentumUnit> momentum, Measurement<WeightUnit> weight) => new Measurement<VelocityUnit>(momentum.In(MomentumUnit.NewtonSecond) / weight.In(WeightUnit.Kilogram), VelocityUnit.MetersPerSecond);
     }
 }

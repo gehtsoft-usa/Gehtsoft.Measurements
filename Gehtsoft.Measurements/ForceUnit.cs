@@ -39,5 +39,19 @@
         [Conversion(ConversionOperation.Multiply, 0.138255)]
         [Unit("pdl", 3)]
         Poundal,
+
+        /// <summary>
+        /// Kilonewton
+        /// </summary>
+        [Unit("kN", 3)]
+        [Conversion(ConversionOperation.Multiply, 1000)]
+        Kilonewton,
+
+        /// <summary>
+        /// Ounce-force (1/16 of a pound-force)
+        /// </summary>
+        [Unit("ozf", 3)]
+        [Conversion(ConversionOperation.Multiply, 4.448222 / 16)]
+        OunceForce,
     }
 }
